@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX 1005
+#define MAX 350005
 
 // Quita ceros a la izquierda
 void quitarCeros(char num[]) {
@@ -48,7 +48,7 @@ void sumaConAcarreo(char a[], char b[], char res[]) {
     int la = strlen(a);
     int lb = strlen(b);
     int max = (la > lb) ? la : lb;
-    char temp[MAX];
+    static char temp[MAX];
     int acarreo = 1;
     int i = la - 1, j = lb - 1, k = 0;
 
@@ -75,11 +75,11 @@ void sumaConAcarreo(char a[], char b[], char res[]) {
 // Resta a - b usando complemento a 9. Resultado en res.
 // A y B deben ser positivos y a >= b
 void restarComplemento9(char a[], char b[], char res[]) {
-    char b9[MAX], suma[MAX];
+    static char b9[MAX], suma[MAX];
     int lenA = strlen(a), lenB = strlen(b);
 
     // Rellenar b con ceros a la izquierda si es más corta
-    char bPadded[MAX];
+    static char bPadded[MAX];
     int dif = lenA - lenB;
     for (int i = 0; i < dif; i++) bPadded[i] = '0';
     for (int i = 0; i < lenB; i++) bPadded[dif + i] = b[i];
@@ -94,11 +94,12 @@ void restarComplemento9(char a[], char b[], char res[]) {
 
 // División: cociente = a / b, residuo = a % b
 void dividir(char a[], char b[], char cociente[], char residuo[]) {
-    char actual[MAX], temp[MAX], uno[] = "1";
+    static char temp[MAX];
     int len = strlen(a);
     int ci = 0;
 
-    char parte[MAX] = "";
+    static char parte[MAX];
+    parte[0] = '\0';
 
     for (int i = 0; i < len; i++) {
         int l = strlen(parte);
@@ -128,7 +129,7 @@ void dividir(char a[], char b[], char cociente[], char residuo[]) {
 
 void main() {
     int T;
-    char a[MAX], b[MAX], coc[MAX], res[MAX];
+    static char a[MAX], b[MAX], coc[MAX], res[MAX];
     scanf("%d", &T);
     for (int i = 0; i < T; i++) {
         scanf("%s", a);

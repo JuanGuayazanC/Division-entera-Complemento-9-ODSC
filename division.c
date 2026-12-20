@@ -109,6 +109,7 @@ void dividir(char a[], char b[], char cociente[], char residuo[]) {
         int cuenta = 0;
         while (comparar(parte, b) >= 0) {
             restarComplemento9(parte, b, temp);
+            quitarCeros(temp);
             strcpy(parte, temp);
             cuenta++;
         }
